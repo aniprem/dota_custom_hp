@@ -1,0 +1,102 @@
+#CustomHealthContainer {
+    width: 100%;
+    height: 26px;
+    background-color: gradient(linear, 0% 0%, 0% 100%, from(#1a1a1a), to(#0a0a0a));
+    border: 0px solid #444444;
+    border-radius: 3px;
+    margin-bottom: 2px;
+    horizontal-align: center;
+    overflow: noclip;
+}
+
+.HealthBarBackground {
+    width: 100%;
+    height: 100%;
+    background-color: #333333;
+    border-radius: 2px;
+    overflow: noclip;
+}
+
+.HealthBarProgress {
+    width: 100%;
+    height: 100%;
+    background-color: gradient(linear, 0% 0%, 0% 100%, from(#00aa00), to(#007700));
+    border-radius: 2px;
+    transition-property: width;
+    transition-duration: 0.2s;
+    transition-timing-function: ease;
+}
+
+/* Цвета для разных уровней здоровья */
+.HealthBarProgress.HighHealth {
+    background-color: gradient(linear, 0% 0%, 0% 100%, from(#00b600), to(#006100));
+    box-shadow: 0px 0px 5px 0px #00ff0044;
+}
+
+.HealthBarProgress.MediumHealth {
+    background-color: gradient(linear, 0% 0%, 0% 100%, from(#bbbb00), to(#686801));
+    box-shadow: 0px 0px 5px 0px #ffff0044;
+}
+
+.HealthBarProgress.LowHealth {
+    background-color: gradient(linear, 0% 0%, 0% 100%, from(#ff0000), to(#530000));
+    box-shadow: 0px 0px 5px 0px #ff000044;
+    animation-name: LowHealthPulse;
+    animation-duration: 0.5s;
+    animation-iteration-count: infinite;
+    animation-timing-function: ease-in-out;
+}
+
+@keyframes 'LowHealthPulse' {
+    0% {
+        background-color: gradient(linear, 0% 0%, 0% 100%, from(#ff0000), to(#530000));
+    }
+
+    50% {
+        background-color: gradient(linear, 0% 0%, 0% 100%, from(#ff3434), to(#530000));
+    }
+
+    100% {
+        background-color: gradient(linear, 0% 0%, 0% 100%, from(#ff0000), to(#530000));
+    }
+}
+
+.HealthText {
+    color: white;
+    font-size: 18px;
+    font-weight: bold;
+    text-align: center;
+    margin-top: 3px;
+    text-shadow: 2px 2px 3px #000000;
+    horizontal-align: center;
+    vertical-align: center;
+    font-family: monospaceNumbersFont;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+    /* Чтобы текст был поверх полоски */
+}
+
+.HealthRegenText {
+    color: rgb(30, 255, 0);
+    font-size: 13px;
+    font-weight: bold;
+    text-align: right;
+    margin-top: 7px;
+
+    text-shadow: 2px 3px 2px #000000;
+    horizontal-align: center;
+    vertical-align: center;
+    font-family: monospaceNumbersFont;
+    width: 98%;
+    height: 100%;
+    z-index: 2;
+    /* Чтобы текст был поверх полоски */
+}
+
+.HealthBarParticleScene {
+    width: 100%;
+    height: 100%;
+    opacity: 1;
+    z-index: 5;
+}

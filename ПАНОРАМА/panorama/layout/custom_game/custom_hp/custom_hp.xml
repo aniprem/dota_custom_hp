@@ -1,0 +1,26 @@
+<root>
+    <styles>
+        <include src="file://{resources}/layout/custom_game/custom_hp/custom_hp.css" />
+    </styles>
+    
+    <scripts>
+        <include src="file://{resources}/layout/custom_game/custom_hp/custom_hp.js" />
+    </scripts>
+
+    <Panel hittest="true">
+        <!-- Основной контейнер для кастомного здоровья -->
+        <Panel id="CustomHealthContainer"  hittest="true"  onmouseover="DOTAShowTextTooltip('#ui_health')" onmouseout="DOTAHideTextTooltip()" >
+            <!-- Фон полоски здоровья -->
+            <Panel class="HealthBarBackground" >
+                <!-- Сама полоска здоровья -->
+                <Panel class="HealthBarProgress" id="HealthBarProgress">
+                    <!-- DOTAScenePanel прикрепленная к HealthBarProgress для партиклов -->
+                    <DOTAScenePanel class="HealthBarParticleScene" id="HealthBarParticleScene" hittest="false" />
+                </Panel>
+            </Panel>
+            <!-- Текст с текущим и максимальным здоровьем -->
+            <Label class="HealthText" id="HealthText" text="10 / 10"/>
+            <Label class="HealthRegenText" id="HealthRegenText" text="+10"/>
+        </Panel>
+    </Panel>
+</root>
